@@ -1,10 +1,7 @@
 import { test, expect } from '@playwright/test';
-
+const testdata=JSON.parse((JSON.stringify(require('../testdata.json'))))
 test("API testing POST",async ({request})=>{
-   const resp = await request.post("https://restful-booker.herokuapp.com/auth",{headers:{"Content-Type":"application/json"},data:{
-    "username" : "admin",
-    "password" : "password123"
-}})
+   const resp = await request.post("https://restful-booker.herokuapp.com/auth",{headers:{"Content-Type":"application/json"},data:testdata.auth})
 const respbody=await resp.json()
 console.log(respbody)
 expect(respbody.token).not.toBeNull()

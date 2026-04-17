@@ -1,14 +1,11 @@
 import { test, expect } from "@playwright/test"
-
+const testdata=JSON.parse((JSON.stringify(require('../testdata.json'))))
 
 let tokenValue,bookingID,url;
 url="https://restful-booker.herokuapp.com/"
 test.beforeAll("Basic Auth", async ({ request }) => {
   const respToken = await request.post(url+"auth", {
-    data: {
-      "username": "admin",
-      "password": "password123"
-    }
+    data: testdata.auth
   })
   expect(respToken.json().token).not.toBeNull()
   tokenValue = (await respToken.json()).token;
@@ -16,17 +13,7 @@ test.beforeAll("Basic Auth", async ({ request }) => {
 
 
 test("API testing POST longer data",async ({request})=>{
-   const resp = await request.post(url+"booking",{headers:{"Content-Type":"application/json"},data:{
-    "firstname" : "Jim",
-    "lastname" : "Brown",
-    "totalprice" : 111,
-    "depositpaid" : true,
-    "bookingdates" : {
-        "checkin" : "2027-01-01",
-        "checkout" : "2027-02-01"
-    },
-    "additionalneeds" : "Breakfast"
-}})
+   const resp = await request.post(url+"booking",{headers:{"Content-Type":"application/json"},data:testdata.data})
 const respbody=await resp.json()
 expect(respbody.bookingid).not.toBeNull()
  bookingID=respbody.bookingid
